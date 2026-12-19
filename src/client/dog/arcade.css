@@ -1,0 +1,278 @@
+.arcade {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  overflow: hidden;
+}
+.arcade > * {
+  position: absolute;
+}
+.ledge {
+  transform-origin: 50% 0;
+  animation: materialize 4s both;
+}
+.ledge:nth-child(2) {
+  animation-delay: 0.13s;
+}
+@keyframes materialize {
+  0%,
+  100% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  7%,
+  89% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+.hull {
+  animation: patrol 2.35s both;
+}
+@keyframes patrol {
+  0% {
+    transform: translateY(-35px) scale(0.3);
+    opacity: 0;
+  }
+  18%,
+  98.6% {
+    transform: none;
+    opacity: 1;
+  }
+  38%,
+  75% {
+    transform: translateY(-14px) rotate(-6deg);
+  }
+  56%,
+  87% {
+    transform: translateY(12px) rotate(6deg);
+  }
+  100% {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+}
+.sentinel {
+  overflow: visible;
+}
+.burst {
+  animation: shatter 0.68s 2.3s both;
+}
+@keyframes shatter {
+  0% {
+    transform: scale(0.08);
+    opacity: 0;
+  }
+  14% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.7) rotate(22deg);
+    opacity: 0;
+  }
+}
+.beam {
+  height: 6px;
+  border-radius: 6px;
+  background: white;
+  box-shadow:
+    0 0 0 3px #9f53ff,
+    0 0 13px 6px #b682ff;
+  transform-origin: right;
+  animation: blast 0.22s 2.26s both;
+}
+@keyframes blast {
+  0% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  18%,
+  44% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: scaleY(0.1);
+  }
+}
+.rift {
+  animation: equip 2s 1s both;
+}
+@keyframes equip {
+  0%,
+  100% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  13%,
+  65%,
+  77%,
+  90% {
+    transform: none;
+    opacity: 1;
+  }
+  69% {
+    transform: translateX(25px) rotate(5deg);
+  }
+}
+.shock {
+  inset: 0;
+  background: radial-gradient(circle at var(--hit), #fff6cdad, transparent 55%, #29144866);
+  animation: shock-light 0.54s 2.3s both;
+  overflow: hidden;
+}
+.shock > div {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 210vmax;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, transparent 91%, #9773ff42 95%, #fff9 98%, transparent);
+  animation: pressure 0.57s 2.3s cubic-bezier(0.16, 0.56, 0.5, 1) both;
+}
+@keyframes pressure {
+  from {
+    transform: scale(0.02);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes shock-light {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  9%,
+  48% {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .arcade ~ :is(.columns, .takeaways, .board-bar) {
+    animation: recoil 0.38s 2.3s;
+  }
+}
+@keyframes recoil {
+  0%,
+  100% {
+    translate: 0;
+  }
+  12% {
+    translate: 8px -4px;
+  }
+  30% {
+    translate: -5px 3px;
+  }
+  46% {
+    translate: 4px 2px;
+  }
+  66% {
+    translate: -2px -1px;
+  }
+  83% {
+    translate: 1px 0;
+  }
+}
+.beanbag {
+  position: fixed;
+  pointer-events: none;
+  width: calc(var(--size) * 1.46);
+  bottom: max(2px, env(safe-area-inset-bottom));
+  right: max(2px, env(safe-area-inset-right));
+  transform-origin: 50% 95%;
+  animation: flop 2.2s 4.8s both;
+}
+.near-seat {
+  z-index: 6;
+}
+@keyframes flop {
+  0% {
+    transform: translateY(106%);
+    opacity: 0;
+  }
+  22%,
+  57% {
+    transform: none;
+    opacity: 1;
+  }
+  64% {
+    transform: scale(1.045, 0.78);
+  }
+  72% {
+    transform: scale(0.99, 0.98);
+  }
+  82% {
+    transform: scale(1.03, 0.86);
+  }
+  100% {
+    transform: scale(1.02, 0.89);
+  }
+}
+.pup.trick-15 .eye {
+  animation: doze 7s both;
+}
+@keyframes doze {
+  0%,
+  90%,
+  94% {
+    transform: none;
+  }
+  92%,
+  97%,
+  100% {
+    transform: scaleY(0.035);
+  }
+}
+.pup.trick-15 .ground {
+  opacity: 0;
+}
+.pup.trick-15 .profile,
+.pup.trick-15 .breath {
+  animation: none;
+}
+.pup.trick-15 .jaw {
+  animation: close-mouth 7s both;
+}
+@keyframes close-mouth {
+  0%,
+  89% {
+    opacity: 1;
+  }
+  95%,
+  100% {
+    opacity: 0;
+  }
+}
+.board-pup[data-asleep='true'] .pup .breath {
+  animation: dogBreath 4s ease-in-out infinite;
+}
+.board-pup[data-asleep='true'] .plume,
+.board-pup[data-asleep='true'] .ear {
+  animation: none;
+}
+.board-pup[data-asleep='true'] {
+  pointer-events: auto;
+  cursor: pointer;
+}
+.board-pup[data-asleep='true'] .eye {
+  animation: none;
+  transform: scaleY(0.035);
+}
+.board-pup[data-asleep='true'] .jaw {
+  animation: none;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arcade,
+  .rift,
+  .near-seat {
+    display: none;
+  }
+}

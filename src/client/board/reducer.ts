@@ -2,6 +2,7 @@ import type { ServerMessage, Card, BoardSnapshot, ColumnDef, Tone } from '../../
 
 export interface BoardState {
   ready: boolean;
+  lastUpvote?: { before: number; total: number; participants: number };
   templateName: string;
   glyph: { tone: Tone; icon: string };
   maxVotes: number;
@@ -96,7 +97,10 @@ export function reducer(state: BoardState, action: Action): BoardState {
     case 'votes_changed': {
       const cur = state.cards[msg.cardId];
       if (!cur) return state;
-      return { ...state, cards: { ...state.cards, [msg.cardId]: { ...cur, votes: msg.total } } }; // set, never +=
+      const lastUpvote = msg.total > cur.votes && msg.participants
+        ? { before: cur.votes, total: msg.total, participants: msg.participants }
+        : state.lastUpvote;
+      return { ...state, lastUpvote, cards: { ...state.cards, [msg.cardId]: { ...cur, votes: msg.total } } };
     }
     case 'your_vote':
       return { ...state, yourVotes: { ...state.yourVotes, [msg.cardId]: msg.yourCount } };

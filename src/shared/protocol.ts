@@ -45,7 +45,7 @@ export type ServerMessage =
   | { type: 'card_deleted'; cardId: string }
   | { type: 'card_moved'; cardId: string; columnId: string; position: number }
   | { type: 'cards_reordered'; columnId: string; positions: { id: string; position: number }[] }
-  | { type: 'votes_changed'; cardId: string; total: number }
+  | { type: 'votes_changed'; cardId: string; total: number; participants?: number }
   | { type: 'your_vote'; cardId: string; yourCount: number }   // targeted to the acting socket only
   | { type: 'max_votes_changed'; maxVotes: number }
   | { type: 'error'; code: string; msg: string };

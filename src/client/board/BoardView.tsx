@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { CornerSecret } from '../dog/CornerSecret';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   DndContext,
@@ -32,6 +33,11 @@ const TAKEAWAYS: ColumnDef = {
   tone: 'green',
   icon: 'flag',
 };
+
+// Keep the optional artwork off the board's initial load path.
+const DogReward = lazy(() => import('../dog/DogReward')
+  .then(({ DogReward }) => ({ default: DogReward }))
+  .catch(() => ({ default: () => <></> })));
 
 export function BoardView() {
   const { id } = useParams<{ id: string }>();
@@ -120,6 +126,11 @@ export function BoardView() {
 
   return (
     <>
+      <CornerSecret key={id}>
+        <Suspense fallback={null}>
+          <DogReward upvote={state.lastUpvote} />
+        </Suspense>
+      </CornerSecret>
       <header className="board-bar">
         <Link to="/" className="icon-btn" aria-label="Back to boards">
           <Icon name="back" size={18} />

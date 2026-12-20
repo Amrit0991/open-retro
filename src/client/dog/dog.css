@@ -1,0 +1,408 @@
+.board-pup,
+.beanbag,
+.water-scene {
+  --size: clamp(124px, 11.5vw, 154px);
+}
+.board-pup {
+  position: fixed;
+  z-index: 5;
+  right: max(10px, env(safe-area-inset-right));
+  bottom: max(6px, env(safe-area-inset-bottom));
+  padding: 0;
+  border: none;
+  background: transparent;
+  touch-action: manipulation;
+  pointer-events: none;
+  user-select: none;
+  width: var(--size);
+}
+.board-pup .breath path,
+.board-pup .breath circle,
+.board-pup .breath ellipse {
+  pointer-events: visiblePainted;
+  cursor: pointer;
+}
+.board-pup:focus-visible {
+  outline: 2px solid var(--brand);
+  border-radius: 24px;
+}
+.board-pup .pup {
+  transform-origin: 85% 90%;
+  transform: scale(1.38);
+}
+.board-pup ~ .takeaways {
+  padding-bottom: calc(168px + env(safe-area-inset-bottom));
+}
+@media (max-width: 760px) {
+  .board-pup,
+  .beanbag,
+  .water-scene {
+    --size: 104px;
+  }
+  .board-pup ~ .takeaways {
+    padding-bottom: calc(108px + env(safe-area-inset-bottom));
+  }
+}
+.pup {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.pup .breath {
+  transform-origin: 270px 408px;
+  animation: dogBreath 3.1s ease-in-out infinite;
+}
+.pup .profile {
+  transform-origin: 235px 175px;
+  animation: listen 6s ease-in-out infinite;
+}
+.pup .jaw {
+  transform-origin: 395px 470px;
+  animation: jaw 0.72s ease-in-out infinite alternate;
+}
+.pup .tongue {
+  transform-origin: 270px 489px;
+  animation: lick 0.72s ease-in-out infinite alternate;
+}
+.pup .nose {
+  transform-origin: 155px 437px;
+  animation: sniff 3.3s infinite;
+}
+.pup .eye {
+  transform-origin: 402px 299px;
+  animation: dogBlink 4.1s infinite;
+}
+.pup .ear {
+  transform-origin: 566px 239px;
+  animation: flick 6s ease-in-out infinite;
+}
+.pup.trick-3 .royal {
+  animation: wear 0.65s ease-out;
+}
+.pup.trick-4 .attention {
+  animation: boop 0.9s ease-in-out;
+}
+.pup.trick-5 .attention {
+  animation: lean 1.5s ease-in-out infinite;
+}
+.pup .love {
+  animation: hearts 1.6s ease-out infinite both;
+}
+.pup.trick-6 :is(.profile, .ear, .eye),
+.pup.trick-5 .eye {
+  animation: none;
+}
+.pup.trick-6 .eye,
+.pup.trick-5 .eye {
+  transform: scaleY(0.04);
+}
+@keyframes dogBreath {
+  50% {
+    transform: scale(1.003, 0.987);
+  }
+}
+@keyframes listen {
+  0%,
+  100% {
+    transform: rotate(1deg);
+  }
+  19%,
+  30% {
+    transform: rotate(-6deg) translateY(5px);
+  }
+  38%,
+  57% {
+    transform: rotate(10deg) translateY(-6px);
+  }
+  72% {
+    transform: rotate(4deg);
+  }
+}
+@keyframes jaw {
+  to {
+    transform: rotate(-5deg);
+  }
+}
+@keyframes lick {
+  to {
+    transform: scaleY(0.72) rotate(7deg);
+  }
+}
+@keyframes sniff {
+  26%,
+  35% {
+    transform: scale(1.1) translateY(-3px);
+  }
+  21%,
+  31%,
+  40% {
+    transform: none;
+  }
+}
+@keyframes dogBlink {
+  0%,
+  42%,
+  47%,
+  100% {
+    transform: scaleY(1);
+  }
+  44%,
+  45% {
+    transform: scaleY(0.04);
+  }
+}
+@keyframes flick {
+  22%,
+  72% {
+    transform: rotate(5deg);
+  }
+  37%,
+  41% {
+    transform: rotate(-19deg);
+  }
+  39%,
+  52% {
+    transform: rotate(-7deg);
+  }
+}
+@keyframes wear {
+  from {
+    transform: translateY(-65px);
+    opacity: 0;
+  }
+  70% {
+    transform: translateY(5px);
+  }
+}
+@keyframes boop {
+  22% {
+    transform: translate(-13px, 5px);
+  }
+  46% {
+    transform: translate(12px, -15px) rotate(16deg);
+  }
+}
+@keyframes lean {
+  50% {
+    transform: rotate(14deg) translateY(-12px);
+  }
+}
+@keyframes hearts {
+  from {
+    transform: translateY(50px) scale(0.3);
+    opacity: 0;
+  }
+  30%,
+  70% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-58px);
+    opacity: 0;
+  }
+}
+.pup.trick-2 .plume {
+  animation: stream 0.46s ease-in-out infinite;
+}
+@keyframes stream {
+  0%,
+  100% {
+    transform: rotate(-9deg);
+  }
+  50% {
+    transform: rotate(8deg);
+  }
+}
+.pup .trail {
+  animation: dashPast 0.58s linear infinite;
+}
+@keyframes dashPast {
+  0% {
+    transform: translateX(30px);
+    opacity: 0;
+  }
+  20%,
+  75% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateX(515px);
+    opacity: 0;
+  }
+}
+.pup .plume {
+  transform-origin: 430px 384px;
+  animation: plume 0.82s ease-in-out infinite alternate;
+}
+.pup.trick-1 .plume,
+.pup.trick-5 .plume {
+  animation-duration: 0.29s;
+}
+@keyframes plume {
+  from {
+    transform: rotate(-22deg);
+  }
+  to {
+    transform: scaleX(0.88) rotate(1deg);
+  }
+}
+.pup.trick-9 .toy {
+  transform-origin: 343px 503px;
+  animation: toss 2.35s both;
+}
+.pup.trick-9 .attention {
+  animation: followBall 2.35s ease-in-out both;
+}
+@keyframes toss {
+  0%,
+  21% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.22, 0.62, 0.43, 1);
+  }
+  44% {
+    transform: translate(-398px, -225px) rotate(180deg);
+    animation-timing-function: cubic-bezier(0.57, 0, 0.78, 0.38);
+  }
+  67%,
+  100% {
+    transform: translate(0, 0) rotate(360deg);
+  }
+}
+@keyframes followBall {
+  14% {
+    transform: rotate(-9deg);
+  }
+  28%,
+  53% {
+    transform: rotate(18deg);
+  }
+  66% {
+    transform: rotate(8deg);
+  }
+  73% {
+    transform: rotate(-8deg) translateY(5px);
+  }
+  86% {
+    transform: rotate(4deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pup * {
+    transition: none !important;
+    animation: none !important;
+  }
+  .pup.trick-1 .shoulder {
+    transform: rotate(40deg);
+  }
+  .pup.trick-1 .elbow {
+    transform: rotate(48deg);
+  }
+  .pup.trick-1 .wrist {
+    transform: rotate(-60deg);
+  }
+}
+.pup .spine,
+.pup .shoulder {
+  transform-origin: 245px 244px;
+}
+.pup .neck {
+  transform-origin: 230px 137px;
+}
+.pup .attention {
+  transform-origin: 230px 169px;
+}
+.pup .elbow {
+  transform-origin: 243px 300px;
+}
+.pup .wrist {
+  transform-origin: 231px 382px;
+}
+.pup .farLeg {
+  transform-origin: 206px 252px;
+}
+.pup :is(.hip, .thigh, .backLeg, .tailBase) {
+  transform-origin: 389px 328px;
+}
+.pup .hock {
+  transform-origin: 404px 370px;
+}
+.pup .backPaw {
+  transform-origin: 345px 399px;
+}
+.pup .ground {
+  transform-origin: 310px 409px;
+}
+.pup.trick-2 .ear {
+  animation: flutter 0.23s ease-in-out infinite alternate;
+}
+@keyframes flutter {
+  from {
+    transform: rotate(-44deg);
+  }
+  to {
+    transform: rotate(-16deg);
+  }
+}
+.pup.trick-8 .ear {
+  animation: floatEar 2.6s ease-in-out;
+}
+@keyframes floatEar {
+  25% {
+    transform: rotate(7deg);
+  }
+  45% {
+    transform: rotate(-32deg);
+  }
+  57% {
+    transform: rotate(-55deg);
+  }
+  67% {
+    transform: rotate(12deg);
+  }
+}
+.pup.trick-6 .plume {
+  animation-duration: 3.5s;
+}
+.pup .held,
+.pup .jaw {
+  transition: opacity 0.2s ease;
+}
+.pup .catch-teeth {
+  opacity: 0;
+  animation: catchTeeth 2.35s both;
+}
+@keyframes catchTeeth {
+  0%,
+  24%,
+  64%,
+  100% {
+    opacity: 0;
+  }
+  29%,
+  59% {
+    opacity: 1;
+  }
+}
+.board-pup[data-entering='true'] {
+  z-index: 21;
+}
+.board-pup[data-entering='true'] .breath :is(path, circle, ellipse) {
+  pointer-events: none;
+}
+.pup.trick-16 .ground {
+  opacity: 0;
+  animation: touchdown 4s both;
+}
+@keyframes touchdown {
+  0%,
+  75% {
+    opacity: 0;
+  }
+  80%,
+  100% {
+    opacity: 1;
+  }
+}
+.pup.trick-16 .ear {
+  animation: flutter 0.25s ease-in-out 14 alternate;
+}

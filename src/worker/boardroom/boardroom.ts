@@ -109,8 +109,20 @@ export class BoardRoom extends DurableObject<Env> {
 
   // Iterate live sockets from the runtime (hibernation-safe — no in-memory map).
   private broadcast(msgs: ServerMessage[]): void {
-    const payloads = msgs.map((m) => JSON.stringify(m));
-    for (const sock of this.ctx.getWebSockets()) {
+    const sockets = this.ctx.getWebSockets();
+    // Count distinct people at vote time, including after hibernation. Never send their IDs.
+    const payloads = msgs.map((msg) => {
+      if (msg.type !== 'votes_changed') return JSON.stringify(msg);
+      const people = new Set<string>();
+      for (const ws of sockets) {
+        if (ws.readyState !== WebSocket.OPEN) continue;
+        const member = ws.deserializeAttachment() as Attachment | null;
+        if (member?.userId) people.add(member.userId);
+      }
+      const participants = people.size;
+      return JSON.stringify({ ...msg, participants } satisfies ServerMessage);
+    });
+    for (const sock of sockets) {
       for (const p of payloads) sock.send(p);
     }
   }
